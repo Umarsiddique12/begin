@@ -1,8 +1,8 @@
 export const siteConfig = {
   brand: {
-    name: 'YOUR BRAND',
-    mark: 'YB',
-    tagline: 'AI & Software Solutions',
+    name: 'KAIROS LABS',
+    mark: 'KL',
+    tagline: 'Greek · The right moment',
   },
   contact: {
     email: 'hello@yourbrand.com',

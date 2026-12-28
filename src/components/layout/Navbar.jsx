@@ -7,6 +7,9 @@ import { hashHref } from '../../utils/navigation'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
@@ -15,75 +18,168 @@ export default function Navbar() {
     }
   }, [isOpen])
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const top = window.scrollY
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight
+      setScrolled(top > 24)
+      setScrollProgress(docHeight > 0 ? Math.min((top / docHeight) * 100, 100) : 0)
+
+      const sectionIds = siteConfig.navigation.map((item) =>
+        item.href.replace(/^\/+/, ''),
+      )
+      let current = 'home'
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el) {
+          const rect = el.getBoundingClientRect()
+          if (rect.top <= 160) {
+            current = id
+          }
+        }
+      }
+      setActiveSection(current)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        scrolled
+          ? 'border-b border-charcoal/15 bg-ivory/95 backdrop-blur-md'
+          : 'border-b border-charcoal/12 bg-ivory'
+      }`}
+    >
+      {/* Architectural scroll progress hairline */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-transparent"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-orange transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <Container>
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-[4.75rem] items-center justify-between gap-6">
           <a
             href={hashHref('/')}
             aria-label={`${siteConfig.brand.name} home`}
-            className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange"
           >
             <Logo />
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-7 lg:flex xl:gap-9"
           >
-            {siteConfig.navigation.map((item) => (
-              <a
-                key={item.href}
-                href={hashHref(item.href)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"
-              >
-                {item.label}
-              </a>
-            ))}
+            {siteConfig.navigation.map((item, idx) => {
+              const id = item.href.replace(/^\/+/, '')
+              const isActive = activeSection === id
+              return (
+                <a
+                  key={item.href}
+                  href={hashHref(item.href)}
+                  className={`group relative inline-flex items-baseline gap-1.5 py-2 font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] transition-colors ${
+                    isActive
+                      ? 'text-charcoal'
+                      : 'text-charcoal/60 hover:text-charcoal'
+                  }`}
+                >
+                  <span
+                    className={`text-[0.55rem] tabular-nums transition-colors ${
+                      isActive
+                        ? 'text-orange'
+                        : 'text-charcoal/35 group-hover:text-orange'
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] bg-orange transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </a>
+              )
+            })}
           </nav>
 
-          <a
-            href={hashHref('/contact')}
-            className="hidden min-h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 lg:inline-flex"
-          >
-            Start a project
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={hashHref('/contact')}
+              className="group hidden h-11 items-center gap-2.5 bg-charcoal px-5 font-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ivory transition-colors duration-300 hover:bg-orange hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 lg:inline-flex"
+            >
+              <span>Start a project</span>
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
 
-          <button
-            type="button"
-            aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-800 transition hover:border-brand-200 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 lg:hidden"
-          >
-            {isOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
+            <button
+              type="button"
+              aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={isOpen}
+              onClick={() => setIsOpen((value) => !value)}
+              className="grid h-11 w-11 place-items-center border border-charcoal/20 bg-transparent text-charcoal transition hover:border-charcoal hover:bg-charcoal hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange lg:hidden"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </Container>
 
+      {/* Bold full-screen editorial mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-x-0 top-20 h-[calc(100vh-5rem)] border-t border-slate-200 bg-white px-5 py-6 lg:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-            {siteConfig.navigation.map((item) => (
+        <div className="fixed inset-x-0 top-[4.75rem] z-50 flex h-[calc(100dvh-4.75rem)] flex-col justify-between overflow-y-auto bg-charcoal px-6 py-10 text-ivory lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col">
+            {siteConfig.navigation.map((item, idx) => (
               <a
                 key={item.href}
                 href={hashHref(item.href)}
                 onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50"
+                className="group flex items-baseline justify-between border-b border-white/15 py-5 transition-colors hover:border-orange"
               >
-                {item.label}
+                <div className="flex items-baseline gap-4">
+                  <span className="font-display text-xs font-bold tabular-nums text-orange">
+                    0{idx + 1}
+                  </span>
+                  <span className="font-display text-3xl font-bold tracking-tight text-ivory transition-transform duration-300 group-hover:translate-x-2">
+                    {item.label}
+                  </span>
+                </div>
+                <ArrowUpRight
+                  size={20}
+                  className="text-ivory/40 transition-colors group-hover:text-orange"
+                />
               </a>
             ))}
+          </nav>
+
+          <div className="mt-10 space-y-6">
             <a
               href={hashHref('/contact')}
               onClick={() => setIsOpen(false)}
-              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white"
+              className="flex min-h-14 w-full items-center justify-between bg-orange px-6 font-display text-xs font-bold uppercase tracking-[0.2em] text-charcoal"
             >
-              Start a project
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <span>Start a project</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-          </nav>
+            <div className="flex items-center justify-between text-[0.6875rem] uppercase tracking-[0.18em] text-ivory/50">
+              <span>{siteConfig.contact.email}</span>
+              <span>{siteConfig.contact.location}</span>
+            </div>
+          </div>
         </div>
       )}
     </header>

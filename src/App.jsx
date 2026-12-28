@@ -27,18 +27,18 @@ export default function App() {
 
   useEffect(() => {
     if (service) {
-      document.title = `${service.title} | YOUR BRAND`
+      document.title = `${service.title} | KAIROS LABS`
       window.scrollTo({ top: 0, behavior: 'auto' })
       return
     }
 
-    document.title = 'YOUR BRAND | AI & Software Solutions'
+    document.title = 'KAIROS LABS | The future, at the right time.'
 
     const description = document.querySelector('meta[name="description"]')
     if (description) {
       description.setAttribute(
         'content',
-        'Intelligent software and personalised AI solutions that simplify business operations and accelerate growth.',
+        'The future, at the right time. Intelligent software and personalised AI solutions.',
       )
     }
 

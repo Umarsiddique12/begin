@@ -4,6 +4,7 @@ export default function Reveal({
   children,
   className = '',
   delay = 0,
+  variant = 'up',
 }) {
   const elementRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -27,7 +28,7 @@ export default function Reveal({
           observer.unobserve(element)
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
     )
 
     observer.observe(element)
@@ -37,6 +38,7 @@ export default function Reveal({
   return (
     <div
       ref={elementRef}
+      data-variant={variant}
       className={`reveal ${isVisible ? 'is-visible' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

@@ -3,7 +3,7 @@ import Footer from './Footer'
 
 export default function PageShell({ children }) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-ivory text-charcoal">
       <Navbar />
       <main>{children}</main>
       <Footer />
