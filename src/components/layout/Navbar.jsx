@@ -51,8 +51,8 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-charcoal/15 bg-ivory/95 backdrop-blur-md'
-          : 'border-b border-charcoal/12 bg-ivory'
+          ? 'border-b border-charcoal/15 bg-bone/95 backdrop-blur-md'
+          : 'border-b border-bone/15 bg-bottle'
       }`}
     >
       {/* Architectural scroll progress hairline */}
@@ -73,7 +73,7 @@ export default function Navbar() {
             aria-label={`${siteConfig.brand.name} home`}
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange"
           >
-            <Logo />
+            <Logo light={!scrolled} />
           </a>
 
           <nav
@@ -89,15 +89,21 @@ export default function Navbar() {
                   href={hashHref(item.href)}
                   className={`group relative inline-flex items-baseline gap-1.5 py-2 font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] transition-colors ${
                     isActive
-                      ? 'text-charcoal'
-                      : 'text-charcoal/60 hover:text-charcoal'
+                      ? scrolled
+                        ? 'text-charcoal'
+                        : 'text-bone'
+                      : scrolled
+                        ? 'text-charcoal/60 hover:text-charcoal'
+                        : 'text-bone/60 hover:text-bone'
                   }`}
                 >
                   <span
                     className={`text-[0.55rem] tabular-nums transition-colors ${
                       isActive
-                        ? 'text-orange'
-                        : 'text-charcoal/35 group-hover:text-orange'
+                        ? 'text-vermilion'
+                        : scrolled
+                          ? 'text-charcoal/35 group-hover:text-vermilion'
+                          : 'text-bone/35 group-hover:text-vermilion'
                     }`}
                   >
                     0{idx + 1}
@@ -116,7 +122,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <a
               href={hashHref('/contact')}
-              className="group hidden h-11 items-center gap-2.5 bg-charcoal px-5 font-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ivory transition-colors duration-300 hover:bg-orange hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 lg:inline-flex"
+              className="group hidden h-11 items-center gap-2.5 bg-vermilion px-5 font-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-dark-text transition-colors duration-300 hover:bg-bone hover:text-bottle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:ring-offset-2 lg:inline-flex"
             >
               <span>Start a project</span>
               <ArrowUpRight
@@ -131,7 +137,11 @@ export default function Navbar() {
               aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((value) => !value)}
-              className="grid h-11 w-11 place-items-center border border-charcoal/20 bg-transparent text-charcoal transition hover:border-charcoal hover:bg-charcoal hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange lg:hidden"
+              className={`grid h-11 w-11 place-items-center border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion lg:hidden ${
+                scrolled
+                  ? 'border-charcoal/20 bg-transparent text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-bone'
+                  : 'border-bone/30 bg-transparent text-bone hover:border-vermilion hover:bg-vermilion hover:text-dark-text'
+              }`}
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>

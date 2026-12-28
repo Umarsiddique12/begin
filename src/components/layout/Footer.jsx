@@ -8,7 +8,7 @@ const currentYear = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-charcoal text-ivory">
+    <footer className="relative overflow-hidden bg-bottle text-bone">
       <div className="swiss-grid-dark pointer-events-none absolute inset-0 opacity-50" />
 
       <Container className="relative pt-20 pb-8 sm:pt-24 lg:pt-28">
@@ -102,7 +102,7 @@ export default function Footer() {
           <p>
             © {currentYear} {siteConfig.brand.name}. All rights reserved.
           </p>
-          <p>Greek · The right moment</p>
+          <p>{siteConfig.brand.tagline}</p>
         </div>
       </Container>
     </footer>

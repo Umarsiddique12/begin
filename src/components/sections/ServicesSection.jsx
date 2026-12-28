@@ -30,16 +30,15 @@ export default function ServicesSection() {
               </span>
               <span className="h-px w-10 bg-orange" aria-hidden="true" />
               <span className="font-display text-[0.6875rem] font-bold uppercase tracking-[0.26em] text-orange">
-                Services Index
+                02 / What We Do
               </span>
             </div>
             <h2 className="font-display text-[clamp(2.5rem,5.8vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.045em] text-charcoal">
-              Four capabilities,{' '}
-              <span className="font-serif-editorial font-medium italic tracking-[-0.02em] text-orange">
-                connected
-              </span>
+              COMPLEX PROBLEMS.
               <br />
-              around your needs.
+              <span className="font-serif-editorial font-medium italic tracking-[-0.02em] text-orange">
+                INTELLIGENT SOLUTIONS.
+              </span>
             </h2>
           </Reveal>
 

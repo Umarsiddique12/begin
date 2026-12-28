@@ -13,9 +13,9 @@ function ExperienceHubArtwork() {
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 opacity-20"
         aria-hidden="true"
       >
-        <circle cx="200" cy="200" r="170" fill="none" stroke="#171717" strokeWidth="2" />
-        <circle cx="200" cy="200" r="115" fill="none" stroke="#171717" strokeWidth="1.5" strokeDasharray="6 8" />
-        <circle cx="200" cy="200" r="52" fill="#171717" />
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#171A18" strokeWidth="2" />
+        <circle cx="200" cy="200" r="115" fill="none" stroke="#171A18" strokeWidth="1.5" strokeDasharray="6 8" />
+        <circle cx="200" cy="200" r="52" fill="#171A18" />
       </svg>
 
       <div className="relative z-10 flex items-center justify-between border-b border-charcoal/25 pb-4">

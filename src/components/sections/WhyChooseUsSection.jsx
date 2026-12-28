@@ -26,11 +26,11 @@ export default function WhyChooseUsSection() {
               </div>
 
               <h2 className="font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-bold leading-[0.96] tracking-[-0.04em] text-charcoal">
-                A focused partner for{' '}
+                WHY SETTLE FOR
+                <br />
                 <span className="font-serif-editorial font-medium italic tracking-[-0.02em] text-orange">
-                  useful, lasting
-                </span>{' '}
-                technology.
+                  OFF-THE-Shelf?
+                </span>
               </h2>
 
               <p className="mt-6 max-w-md text-base leading-7 text-charcoal/75">

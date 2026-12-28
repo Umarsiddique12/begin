@@ -2,7 +2,7 @@ export const siteConfig = {
   brand: {
     name: 'KAIROS LABS',
     mark: 'KL',
-    tagline: 'Greek · The right moment',
+    tagline: 'The Future, At The Right Time.',
   },
   contact: {
     email: 'hello@yourbrand.com',

@@ -9,59 +9,59 @@ function SectorArtwork({ index }) {
   const compositions = [
     // 01 Healthcare — Precision cross & concentric pulse rings
     <svg key="health" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <circle cx="140" cy="100" r="78" fill="none" stroke="#F3EEE9" strokeWidth="1" strokeOpacity="0.25" />
-      <circle cx="140" cy="100" r="56" fill="#F4770B" />
-      <rect x="128" y="64" width="24" height="72" fill="#171717" />
-      <rect x="104" y="88" width="72" height="24" fill="#171717" />
+      <circle cx="140" cy="100" r="78" fill="none" stroke="#EFE7DA" strokeWidth="1" strokeOpacity="0.25" />
+      <circle cx="140" cy="100" r="56" fill="#E8392B" />
+      <rect x="128" y="64" width="24" height="72" fill="#171A18" />
+      <rect x="104" y="88" width="72" height="24" fill="#171A18" />
       <circle cx="140" cy="100" r="8" fill="#FFFFFF" />
-      <line x1="20" y1="100" x2="64" y2="100" stroke="#F4770B" strokeWidth="2" />
-      <line x1="216" y1="100" x2="260" y2="100" stroke="#F4770B" strokeWidth="2" />
+      <line x1="20" y1="100" x2="64" y2="100" stroke="#E8392B" strokeWidth="2" />
+      <line x1="216" y1="100" x2="260" y2="100" stroke="#E8392B" strokeWidth="2" />
     </svg>,
     // 02 Education — Ascending knowledge steps & geometric prism
     <svg key="edu" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <rect x="44" y="128" width="52" height="44" fill="#F3EEE9" />
-      <rect x="96" y="96" width="52" height="76" fill="#F4770B" />
+      <rect x="44" y="128" width="52" height="44" fill="#EFE7DA" />
+      <rect x="96" y="96" width="52" height="76" fill="#E8392B" />
       <rect x="148" y="64" width="52" height="108" fill="#FFFFFF" />
-      <polygon points="174,24 226,64 174,64" fill="#F4770B" />
-      <circle cx="70" cy="84" r="20" fill="none" stroke="#F4770B" strokeWidth="2" />
-      <line x1="36" y1="172" x2="244" y2="172" stroke="#F3EEE9" strokeOpacity="0.35" strokeWidth="1.5" />
+      <polygon points="174,24 226,64 174,64" fill="#E8392B" />
+      <circle cx="70" cy="84" r="20" fill="none" stroke="#E8392B" strokeWidth="2" />
+      <line x1="36" y1="172" x2="244" y2="172" stroke="#EFE7DA" strokeOpacity="0.35" strokeWidth="1.5" />
     </svg>,
     // 03 Real Estate — Architectural blueprint elevation blocks
     <svg key="estate" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <rect x="48" y="68" width="74" height="104" fill="#F3EEE9" />
-      <rect x="122" y="34" width="66" height="138" fill="#F4770B" />
+      <rect x="48" y="68" width="74" height="104" fill="#EFE7DA" />
+      <rect x="122" y="34" width="66" height="138" fill="#E8392B" />
       <rect x="188" y="88" width="46" height="84" fill="none" stroke="#FFFFFF" strokeWidth="2" />
-      <rect x="138" y="54" width="14" height="14" fill="#171717" />
-      <rect x="158" y="54" width="14" height="14" fill="#171717" />
-      <rect x="138" y="78" width="14" height="14" fill="#171717" />
-      <rect x="158" y="78" width="14" height="14" fill="#171717" />
-      <line x1="32" y1="172" x2="248" y2="172" stroke="#F4770B" strokeWidth="2" />
+      <rect x="138" y="54" width="14" height="14" fill="#171A18" />
+      <rect x="158" y="54" width="14" height="14" fill="#171A18" />
+      <rect x="138" y="78" width="14" height="14" fill="#171A18" />
+      <rect x="158" y="78" width="14" height="14" fill="#171A18" />
+      <line x1="32" y1="172" x2="248" y2="172" stroke="#E8392B" strokeWidth="2" />
     </svg>,
     // 04 Manufacturing — Interlocking industrial gears/planes
     <svg key="mfg" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <circle cx="104" cy="106" r="52" fill="none" stroke="#F4770B" strokeWidth="18" strokeDasharray="16 12" />
-      <circle cx="104" cy="106" r="22" fill="#F3EEE9" />
+      <circle cx="104" cy="106" r="52" fill="none" stroke="#E8392B" strokeWidth="18" strokeDasharray="16 12" />
+      <circle cx="104" cy="106" r="22" fill="#EFE7DA" />
       <circle cx="182" cy="84" r="36" fill="none" stroke="#FFFFFF" strokeWidth="12" strokeDasharray="12 10" />
-      <circle cx="182" cy="84" r="14" fill="#F4770B" />
-      <line x1="34" y1="172" x2="246" y2="172" stroke="#F3EEE9" strokeOpacity="0.3" strokeWidth="1.5" />
+      <circle cx="182" cy="84" r="14" fill="#E8392B" />
+      <line x1="34" y1="172" x2="246" y2="172" stroke="#EFE7DA" strokeOpacity="0.3" strokeWidth="1.5" />
     </svg>,
     // 05 Retail — Modular geometric grid / storefront tiles
     <svg key="retail" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <rect x="46" y="42" width="56" height="56" fill="#F4770B" />
+      <rect x="46" y="42" width="56" height="56" fill="#E8392B" />
       <rect x="112" y="42" width="56" height="56" fill="#FFFFFF" />
-      <circle cx="206" cy="70" r="28" fill="#F3EEE9" />
-      <path d="M 46 108 A 56 56 0 0 0 102 164 L 102 108 Z" fill="#F3EEE9" />
-      <rect x="112" y="108" width="122" height="56" fill="none" stroke="#F4770B" strokeWidth="2" />
-      <rect x="128" y="124" width="38" height="24" fill="#F4770B" />
+      <circle cx="206" cy="70" r="28" fill="#EFE7DA" />
+      <path d="M 46 108 A 56 56 0 0 0 102 164 L 102 108 Z" fill="#EFE7DA" />
+      <rect x="112" y="108" width="122" height="56" fill="none" stroke="#E8392B" strokeWidth="2" />
+      <rect x="128" y="124" width="38" height="24" fill="#E8392B" />
     </svg>,
     // 06 Startups — Kinetic upward trajectory wedge
     <svg key="startups" viewBox="0 0 280 200" className="h-full w-full" aria-hidden="true">
-      <line x1="42" y1="162" x2="236" y2="42" stroke="#F4770B" strokeWidth="3" />
-      <polygon points="236,42 198,42 222,74" fill="#F4770B" />
-      <circle cx="80" cy="138" r="18" fill="#F3EEE9" />
+      <line x1="42" y1="162" x2="236" y2="42" stroke="#E8392B" strokeWidth="3" />
+      <polygon points="236,42 198,42 222,74" fill="#E8392B" />
+      <circle cx="80" cy="138" r="18" fill="#EFE7DA" />
       <circle cx="136" cy="104" r="26" fill="none" stroke="#FFFFFF" strokeWidth="2" />
-      <circle cx="190" cy="70" r="10" fill="#F4770B" />
-      <rect x="42" y="160" width="194" height="2" fill="#F3EEE9" fillOpacity="0.35" />
+      <circle cx="190" cy="70" r="10" fill="#E8392B" />
+      <rect x="42" y="160" width="194" height="2" fill="#EFE7DA" fillOpacity="0.35" />
     </svg>,
   ]
 

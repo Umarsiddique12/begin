@@ -18,15 +18,15 @@ export default function ProcessSection() {
               </span>
               <span className="h-px w-10 bg-orange" aria-hidden="true" />
               <span className="font-display text-[0.6875rem] font-bold uppercase tracking-[0.26em] text-orange">
-                Development Process
+                03 / How We Work
               </span>
             </div>
             <h2 className="font-display text-[clamp(2.4rem,5.4vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-charcoal">
-              A clear path from{' '}
+              BUILT AROUND
+              <br />
               <span className="font-serif-editorial font-medium italic tracking-[-0.02em] text-orange">
-                first conversation
-              </span>{' '}
-              to ongoing support.
+                YOUR BUSINESS.
+              </span>
             </h2>
           </Reveal>
 
@@ -82,7 +82,7 @@ export default function ProcessSection() {
             className="pointer-events-none absolute bottom-0 left-[1.35rem] top-0 w-px bg-charcoal/20 lg:hidden"
           />
 
-          <div className="grid gap-6 lg:grid-cols-6 lg:gap-4">
+          <div className="grid gap-6 lg:grid-cols-4 lg:gap-4">
             {processSteps.map((step, index) => {
               const isHigh = index % 2 === 0
               const Icon = step.icon

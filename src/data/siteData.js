@@ -87,7 +87,7 @@ export const services = [
   {
     number: '02',
     slug: 'custom-software-development',
-    title: 'Custom Software Development',
+    title: 'Custom Software & Web Development',
     summary:
       'Purpose-built digital products that fit the way your business actually works.',
     icon: Code2,
@@ -143,7 +143,7 @@ export const services = [
   {
     number: '03',
     slug: 'ai-data-science',
-    title: 'AI & Data Science',
+    title: 'AI & Data Intelligence',
     summary:
       'Turn complex data into useful predictions, decisions and operational insight.',
     icon: BrainCircuit,
@@ -199,7 +199,7 @@ export const services = [
   {
     number: '04',
     slug: 'cloud-digital-solutions',
-    title: 'Cloud & Digital Solutions',
+    title: 'Cloud & Digital Infrastructure',
     summary:
       'Reliable cloud foundations and ongoing support for secure digital growth.',
     icon: CloudCog,
@@ -324,38 +324,24 @@ export const processSteps = [
   },
   {
     number: '02',
-    title: 'Analyse',
+    title: 'Strategise',
     description:
-      'We map workflows, requirements and the highest-value path forward.',
+      'Identify opportunities and develop the right technology strategy.',
     icon: BarChart3,
   },
   {
     number: '03',
-    title: 'Design',
+    title: 'Engineer',
     description:
-      'We shape the experience, solution architecture and technical direction.',
-    icon: PanelsTopLeft,
-  },
-  {
-    number: '04',
-    title: 'Develop',
-    description:
-      'We build in focused iterations, test continuously and share progress.',
+      'Design, develop and integrate the solution.',
     icon: Code2,
   },
   {
-    number: '05',
-    title: 'Deploy',
+    number: '04',
+    title: 'Evolve',
     description:
-      'We launch with a clear rollout plan, monitoring and operational readiness.',
+      'Deploy, optimise, maintain and continuously improve.',
     icon: Cloud,
-  },
-  {
-    number: '06',
-    title: 'Support',
-    description:
-      'We maintain, improve and extend the solution as real needs evolve.',
-    icon: Headphones,
   },
 ]
 

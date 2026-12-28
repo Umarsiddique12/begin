@@ -177,7 +177,7 @@ export default function CustomSolutionsSection() {
                       y1="14"
                       x2="220"
                       y2="14"
-                      stroke="#F3EEE9"
+                      stroke="#EFE7DA"
                       strokeOpacity="0.25"
                       strokeWidth="1"
                     />
@@ -187,8 +187,8 @@ export default function CustomSolutionsSection() {
                           cx={22 + dot * 58}
                           cy="14"
                           r={activeIndex === dot ? '6' : '4'}
-                          fill={activeIndex === dot ? '#F4770B' : '#171717'}
-                          stroke={activeIndex === dot ? '#F4770B' : '#F3EEE9'}
+                          fill={activeIndex === dot ? '#E8392B' : '#171A18'}
+                          stroke={activeIndex === dot ? '#E8392B' : '#EFE7DA'}
                           strokeWidth="1.5"
                         />
                         {activeIndex === dot && (
@@ -197,7 +197,7 @@ export default function CustomSolutionsSection() {
                             cy="14"
                             r="11"
                             fill="none"
-                            stroke="#F4770B"
+                            stroke="#E8392B"
                             strokeOpacity="0.5"
                             strokeWidth="1"
                           />

@@ -61,7 +61,7 @@ export default function IntroductionSection() {
                 </span>
                 <span className="h-px w-10 bg-charcoal lg:h-20 lg:w-px" />
                 <p className="font-display text-[0.6875rem] font-bold uppercase tracking-[0.28em] text-charcoal lg:writing-vertical lg:rotate-180">
-                  Our Approach — Manifesto
+                  01 / Who We Are
                 </p>
               </div>
             </Reveal>
@@ -71,13 +71,10 @@ export default function IntroductionSection() {
           <div className="lg:col-span-10">
             <Reveal variant="mask">
               <h2 className="max-w-5xl font-display text-[clamp(2.35rem,5.4vw,4.85rem)] font-bold leading-[0.98] tracking-[-0.04em] text-charcoal">
-                We start with the{' '}
+                NOT JUST ANOTHER
+                <br />
                 <span className="font-serif-editorial font-medium italic tracking-[-0.02em] text-orange">
-                  problem,
-                </span>{' '}
-                not the{' '}
-                <span className="underline decoration-orange decoration-[4px] underline-offset-[10px]">
-                  technology.
+                  TECH COMPANY.
                 </span>
               </h2>
             </Reveal>
@@ -85,17 +82,18 @@ export default function IntroductionSection() {
             <Reveal delay={120}>
               <div className="mt-10 grid gap-8 border-t border-charcoal/15 pt-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
                 <p className="max-w-2xl text-lg leading-8 text-charcoal/75 sm:text-xl sm:leading-9">
-                  Technology works best when it reflects how a business actually
-                  operates. We combine strategy, design and engineering to
-                  create software that feels focused, useful and built for the
-                  long term.
+                  At Kairos Labs, we believe technology should adapt to
+                  businesses — not the other way around. We combine intelligent
+                  engineering, creative thinking and business understanding to
+                  build solutions that make organisations smarter, faster and
+                  more efficient.
                 </p>
                 <div className="md:justify-self-end">
                   <a
                     href={hashHref('/contact')}
                     className="editorial-link font-display text-xs font-bold uppercase tracking-[0.2em] text-charcoal hover:text-orange"
                   >
-                    Talk through your challenge
+                    Build what your business needs
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
                 </div>
@@ -139,6 +137,16 @@ export default function IntroductionSection() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={120} className="mt-16 border-t-2 border-charcoal pt-8 lg:mt-24">
+          <p className="max-w-6xl font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-bold leading-[0.96] tracking-[-0.045em] text-charcoal">
+            WE DON'T JUST BUILD SOFTWARE.
+            <br />
+            <span className="font-serif-editorial font-medium italic text-orange">
+              WE BUILD WHAT YOUR BUSINESS NEEDS.
+            </span>
+          </p>
+        </Reveal>
       </Container>
     </section>
   )
