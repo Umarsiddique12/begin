@@ -5,8 +5,8 @@ export const siteConfig = {
     tagline: 'The Future, At The Right Time.',
   },
   contact: {
-    email: 'hello@yourbrand.com',
-    phone: '+1 000 000 0000',
+    email: 'info.kairoslabs@gmail.com',
+    phones: ['+91 9871755156', '+91 9022971421'],
     location: 'Serving clients worldwide',
   },
   navigation: [

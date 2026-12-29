@@ -75,13 +75,16 @@ export default function Footer() {
                 <Mail size={16} className="mt-1 shrink-0 text-orange" />
                 <span>{siteConfig.contact.email}</span>
               </a>
-              <a
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="group flex items-start gap-3 transition-colors hover:text-orange"
-              >
-                <Phone size={16} className="mt-1 shrink-0 text-orange" />
-                <span>{siteConfig.contact.phone}</span>
-              </a>
+              {siteConfig.contact.phones.map((phone) => (
+                <a
+                  key={phone}
+                  href={`tel:${phone.replace(/\s/g, '')}`}
+                  className="group flex items-start gap-3 transition-colors hover:text-orange"
+                >
+                  <Phone size={16} className="mt-1 shrink-0 text-orange" />
+                  <span>{phone}</span>
+                </a>
+              ))}
               <p className="flex items-start gap-3">
                 <MapPin size={16} className="mt-1 shrink-0 text-orange" />
                 <span>{siteConfig.contact.location}</span>

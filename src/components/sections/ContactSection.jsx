@@ -76,18 +76,23 @@ export default function ContactSection() {
                   className="text-bone/40 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-vermilion"
                 />
               </a>
-              <a
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="group flex items-center justify-between border-b border-bone/20 py-5"
-              >
+              <div className="group flex items-center justify-between border-b border-bone/20 py-5">
                 <span className="flex items-center gap-4">
                   <Phone size={18} className="text-vermilion" />
                   <span>
                     <span className="block font-display text-[0.625rem] font-bold uppercase tracking-[0.2em] text-bone/45">
                       Phone
                     </span>
-                    <span className="mt-1 block font-display text-base font-bold">
-                      {siteConfig.contact.phone}
+                    <span className="mt-1 flex flex-col font-display text-base font-bold">
+                      {siteConfig.contact.phones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={`tel:${phone.replace(/\s/g, '')}`}
+                          className="hover:text-vermilion"
+                        >
+                          {phone}
+                        </a>
+                      ))}
                     </span>
                   </span>
                 </span>
@@ -95,7 +100,7 @@ export default function ContactSection() {
                   size={18}
                   className="text-bone/40 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-vermilion"
                 />
-              </a>
+              </div>
               <div className="flex items-center gap-4 border-b border-bone/20 py-5">
                 <MapPin size={18} className="text-vermilion" />
                 <span>

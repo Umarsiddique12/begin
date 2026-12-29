@@ -663,23 +663,28 @@ function FinalContact() {
                 </span>
                 <ArrowUpRight size={18} />
               </a>
-              <a
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="flex items-center justify-between border-b border-dark-text/25 py-5"
-              >
+              <div className="flex items-center justify-between border-b border-dark-text/25 py-5">
                 <span className="flex items-center gap-4">
                   <Phone size={18} />
                   <span>
                     <span className="block font-display text-[0.625rem] font-bold uppercase tracking-[0.2em] text-dark-text/55">
                       Phone
                     </span>
-                    <span className="mt-1 block font-display text-base font-bold">
-                      {siteConfig.contact.phone}
+                    <span className="mt-1 flex flex-col font-display text-base font-bold">
+                      {siteConfig.contact.phones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={`tel:${phone.replace(/\s/g, '')}`}
+                          className="hover:text-vermilion"
+                        >
+                          {phone}
+                        </a>
+                      ))}
                     </span>
                   </span>
                 </span>
                 <ArrowUpRight size={18} />
-              </a>
+              </div>
               <div className="flex items-center gap-4 border-b border-dark-text/25 py-5">
                 <MapPin size={18} />
                 <span>
@@ -733,12 +738,15 @@ function RebuildFooter() {
             >
               {siteConfig.contact.email}
             </a>
-            <a
-              href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-              className="mt-3 block font-display text-sm font-bold text-bone hover:text-vermilion"
-            >
-              {siteConfig.contact.phone}
-            </a>
+            {siteConfig.contact.phones.map((phone) => (
+              <a
+                key={phone}
+                href={`tel:${phone.replace(/\s/g, '')}`}
+                className="mt-3 block font-display text-sm font-bold text-bone hover:text-vermilion"
+              >
+                {phone}
+              </a>
+            ))}
           </div>
         </div>
 
